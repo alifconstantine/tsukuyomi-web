@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { RELEASE } from "@/lib/release";
 
 const NAV_LINKS = [
-  { label: "Desktop", href: "#desktop" },
+  { label: "Features", href: "#features" },
   { label: "Compatibility", href: "#compat" },
   { label: "Boot & TUI", href: "#boot" },
   { label: "Requirements", href: "#specs" },

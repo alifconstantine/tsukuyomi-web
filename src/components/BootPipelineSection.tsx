@@ -368,10 +368,11 @@ export function BootPipelineSection() {
               {stage === "fetch" && (
                 <div className="overflow-hidden rounded-xl border border-[#3A2B2B] bg-black">
                   <Image
-                    src="/images/shot-fastfetch.jpg"
+                    src="/images/shot-fastfetch-2k.webp"
                     alt="Real Kitty terminal capture running tsukuyomi-fetch on Tsukuyomi OS"
-                    width={1024}
-                    height={575}
+                    width={2048}
+                    height={1150}
+                    unoptimized
                     className="h-auto w-full object-cover"
                   />
                 </div>

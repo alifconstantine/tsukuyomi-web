@@ -31,96 +31,96 @@ export const RELEASE = {
   },
 } as const;
 
-export interface DemoShot {
+export const HERO_PREVIEW = {
+  src: "/images/desktop-preview-2k.webp",
+  alt: "Tsukuyomi OS Hyprland desktop showcasing top bar, frosted digital clock, music player, weather, calendar widgets, and floating dock",
+  windowTitle: "Tsukuyomi OS · Hyprland 0.57.2 · Ryoku Desktop",
+} as const;
+
+export interface FeatureShowcaseItem {
   id: string;
-  shortLabel: string;
   title: string;
-  windowTitle: string;
+  description: string;
   src: string;
   alt: string;
-  caption: string;
-  specs: { label: string; value: string }[];
+  stageTint: "sky" | "slate";
+  facts: string[];
 }
 
-export const DEMO_SHOTS: DemoShot[] = [
+export const FEATURE_SHOWCASE: FeatureShowcaseItem[] = [
   {
-    id: "desktop",
-    shortLabel: "Desktop",
-    title: "Dynamic Notch & QS Bar Islands",
-    windowTitle: "Hyprland 0.57.2 · QS Bar Islands · Dynamic Notch",
-    src: "/images/shot-desktop-notch.jpg",
-    alt: "Tsukuyomi OS Hyprland desktop over Cloud Valley wallpaper with open Dynamic Notch Home controls and bottom capsule dock",
-    caption:
-      "Three-pill Frosted top bar with a centered Dynamic Notch that expands into 13 modular utilities without cluttering the workspace.",
-    specs: [
-      { label: "Top Bar", value: "QS Bar Islands (3-pill)" },
-      { label: "Dynamic Notch", value: "13 lazy-loaded tabs" },
-      { label: "Default Wallpaper", value: "cloud-valley.webp" },
-      { label: "Dock", value: "Capsule · Auto-hide & Stage Editor" },
+    id: "dynamic-notch",
+    title: "Dynamic Notch & QS Bar",
+    description:
+      "A three-pill frosted top bar whose centered Dynamic Notch expands smoothly on demand across 13 modular utilities — Home controls, Music, Calendar, To-Do, Timer, Notifications, Clipboard, Files Shelf, Translate, Teleprompter, Weather, Health, and System. Only one module mounts at a time so background memory stays lean.",
+    src: "/images/shot-desktop-notch-2k.webp",
+    alt: "Tsukuyomi OS desktop over Cloud Valley wallpaper with open Dynamic Notch Home controls and bottom capsule dock",
+    stageTint: "sky",
+    facts: [
+      "QS Bar Islands",
+      "13 lazy-loaded modules",
+      "Cloud Valley default",
+      "Capsule Dock + Auto-hide",
     ],
   },
   {
-    id: "subshells",
-    shortLabel: "Store",
-    title: "Tsukuyomi Store — Subshells & Add-ons",
-    windowTitle: "Tsukuyomi Store · Subshells · Compat Add-ons",
-    src: "/images/shot-store-subshells.jpg",
-    alt: "Tsukuyomi Store displaying Subshells catalog including Caelestia, Gokko, Imi, Python, and Tansu with Compat Add-ons in the sidebar",
-    caption:
-      "One unified Store for Subshells, Themes, Lockscreens, Flatpak/Flathub Apps, Bundles, and Windows/Android Compat Add-ons.",
-    specs: [
-      { label: "Subshells", value: "Caelestia, Gokko, Imi, Python, Tansu" },
-      { label: "Compat Add-ons", value: "winboat, faugus-launcher, proton-cachyos" },
-      { label: "App Scope", value: "Flatpak + Flathub pre-registered" },
-      { label: "Keyboard Nav", value: "Arrows Browse · Enter Open · Esc Back" },
+    id: "store-subshells",
+    title: "Tsukuyomi Store & Subshells",
+    description:
+      "Browse and install complete desktop subshells — including Caelestia, Gokko, Imi, Python, and Tansu — alongside Flatpak/Flathub applications, lockscreens, bundles, and Windows/Android Compat Add-ons from one unified keyboard-driven Store.",
+    src: "/images/shot-store-subshells-2k.webp",
+    alt: "Tsukuyomi Store Subshells catalog showing Caelestia, Gokko, Imi, Python, and Tansu with Compat Add-ons in the sidebar",
+    stageTint: "slate",
+    facts: [
+      "5 Subshells",
+      "Flatpak + Flathub ready",
+      "Compat Add-ons",
+      "Full keyboard navigation",
     ],
   },
   {
-    id: "bars",
-    shortLabel: "Bar Styles",
-    title: "19 Curated Bar Compositions",
-    windowTitle: "Tsukuyomi Store · Bar Styles (19 results)",
-    src: "/images/shot-store-bars.jpg",
-    alt: "Tsukuyomi Store Bar Styles view showing 19 bar compositions including Dynamic Island, Chroma, Kairos, Karuma, Nacre, Orbit, Orpheus, and QS Bar",
-    caption:
-      "Switch bar styles live between QS Bar, Dynamic Island, Kairos, Orpheus, Orbit, Nacre, and more while keeping shared shell tokens intact.",
-    specs: [
-      { label: "Catalog Size", value: "19 bar compositions" },
-      { label: "Active Default", value: "QS Bar Islands" },
-      { label: "Live Switch", value: "Zero relogin required" },
-      { label: "Config Source", value: "~/.config/ryoku/shell.json" },
+    id: "bar-styles",
+    title: "19 Curated Bar Styles",
+    description:
+      "Switch your top bar composition live between QS Bar, Dynamic Island, Chroma, Kairos, Karuma, Nacre, Nomarchy, Obi, Orbit, Orpheus, and Ricelin without logging out. Every layout reads from shared shell tokens and degrades gracefully on software renderers.",
+    src: "/images/shot-store-bars-2k.webp",
+    alt: "Tsukuyomi Store Bar Styles view displaying 19 bar compositions including Dynamic Island, Chroma, Kairos, Nacre, Orbit, Orpheus, and QS Bar",
+    stageTint: "sky",
+    facts: [
+      "19 bar compositions",
+      "Instant live switching",
+      "Shared dark/light tokens",
+      "~/.config/ryoku/shell.json",
     ],
   },
   {
     id: "wallpapers",
-    shortLabel: "Wallpapers",
-    title: "Tsukuyomi Wallpapers (ryogami)",
-    windowTitle: "ryogami · Super+W · 26 Bundled Wallpapers",
-    src: "/images/shot-wallpapers.jpg",
-    alt: "Tsukuyomi Wallpapers ryogami carousel over Cloud Valley with slanted cards, colour filter bar, and 26 bundled wallpapers",
-    caption:
-      "Press Super+W to browse 26 bundled wallpapers by colour, preview live transitions with Space, and apply instantly with Enter.",
-    specs: [
-      { label: "Shortcut", value: "Super + W" },
-      { label: "Bundled Collection", value: "26 wallpapers offline" },
-      { label: "Filter Bar", value: "Stills · Video · Scenes · By colour" },
-      { label: "VM Safe Mode", value: "Crossfade fallback on llvmpipe" },
+    title: "Tsukuyomi Wallpapers",
+    description:
+      "Press Super+W to launch the patched ryogami wallpaper carousel. Filter 26 offline bundled wallpapers by colour, category, or tag, preview transitions live with Space, and apply immediately with Enter — with automatic lightweight crossfades inside virtual machines.",
+    src: "/images/shot-wallpapers-2k.webp",
+    alt: "Tsukuyomi Wallpapers ryogami carousel over Cloud Valley with slanted previews, colour filter bar, and 26 bundled wallpapers",
+    stageTint: "slate",
+    facts: [
+      "Super+W shortcut",
+      "26 offline wallpapers",
+      "Filter by colour",
+      "Space preview · Enter apply",
     ],
   },
   {
-    id: "terminal",
-    shortLabel: "Terminal",
-    title: "Kitty + Fish + tsukuyomi-fetch",
-    windowTitle: "kitty 0.51.1 · fish 4.9.3 · tsukuyomi-fetch",
-    src: "/images/shot-fastfetch.jpg",
-    alt: "Kitty terminal running tsukuyomi-fetch showing the red moon torii emblem, Linux 7.3.5-2-cachyos kernel, Hyprland 0.57.2, fish 4.9.3, and Btrfs disk usage",
-    caption:
-      "Kitty renders the high-resolution vector moon emblem natively via the Kitty graphics protocol alongside Fish, Starship, and Btrfs telemetry.",
-    specs: [
-      { label: "Kernel", value: "Linux 7.3.5-2-cachyos" },
-      { label: "Compositor", value: "Hyprland 0.57.2 (Wayland)" },
-      { label: "Shell & Term", value: "fish 4.9.3 · kitty 0.51.1" },
-      { label: "Filesystem", value: "Btrfs (@, @home, @swap) + Snapper" },
+    id: "terminal-fetch",
+    title: "CachyOS Kernel & Kitty Fetch",
+    description:
+      "Built on the performance-tuned Linux 7.3.5-2-cachyos kernel with Btrfs snapshots, Fish 4.9.3, and Starship. Kitty renders the crisp vector moon emblem directly in the terminal via the Kitty graphics protocol, with a crescent ASCII fallback on TTYs.",
+    src: "/images/shot-fastfetch-2k.webp",
+    alt: "Kitty terminal running tsukuyomi-fetch showing the vector crimson moon emblem, Linux 7.3.5-2-cachyos, Hyprland 0.57.2, fish 4.9.3, and Btrfs storage",
+    stageTint: "sky",
+    facts: [
+      "Linux 7.3.5-2-cachyos",
+      "Hyprland 0.57.2 (Wayland)",
+      "fish 4.9.3 + kitty 0.51.1",
+      "Btrfs + Snapper snapshots",
     ],
   },
 ];
