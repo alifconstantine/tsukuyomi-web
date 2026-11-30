@@ -2,7 +2,7 @@
 
 Official landing page for **Tsukuyomi OS** built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, showcasing the live desktop environment, interactive **Dynamic Notch**, **Limine / Plymouth / Bubble Tea v2 TUI** boot pipeline, **WinBridge & DroidBridge** launcher, system requirements, and direct **SourceForge** offline ISO downloads.
 
-![Tsukuyomi OS Desktop Preview](public/images/desktop-preview.jpg)
+![Tsukuyomi OS Desktop Preview](public/images/shot-desktop-notch.jpg)
 
 ## Links
 

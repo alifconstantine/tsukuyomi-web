@@ -5,6 +5,10 @@ export const RELEASE = {
   isoSize: "5.7\u00A0GiB",
   isoBytes: "6,031,548,416 bytes",
   sha256: "6e7ffdd9b534f33eab2fe00bd709d561b2009b675fd4b8a3ad97f53f3e05ff61",
+  kernelVersion: "Linux 7.3.5-2-cachyos",
+  hyprlandVersion: "Hyprland 0.57.2 (Wayland)",
+  fishVersion: "fish 4.9.3",
+  kittyVersion: "kitty 0.51.1",
   desktopPkg: "tsukuyomi-ryoku-desktop 1.0.9.r6109.g08ff328-42",
   ryokuPin: "08ff328",
   livePackagesCount: 299,
@@ -26,6 +30,100 @@ export const RELEASE = {
     githubIssues: "https://github.com/alifconstantine/tsukuyomi/issues",
   },
 } as const;
+
+export interface DemoShot {
+  id: string;
+  shortLabel: string;
+  title: string;
+  windowTitle: string;
+  src: string;
+  alt: string;
+  caption: string;
+  specs: { label: string; value: string }[];
+}
+
+export const DEMO_SHOTS: DemoShot[] = [
+  {
+    id: "desktop",
+    shortLabel: "Desktop",
+    title: "Dynamic Notch & QS Bar Islands",
+    windowTitle: "Hyprland 0.57.2 · QS Bar Islands · Dynamic Notch",
+    src: "/images/shot-desktop-notch.jpg",
+    alt: "Tsukuyomi OS Hyprland desktop over Cloud Valley wallpaper with open Dynamic Notch Home controls and bottom capsule dock",
+    caption:
+      "Three-pill Frosted top bar with a centered Dynamic Notch that expands into 13 modular utilities without cluttering the workspace.",
+    specs: [
+      { label: "Top Bar", value: "QS Bar Islands (3-pill)" },
+      { label: "Dynamic Notch", value: "13 lazy-loaded tabs" },
+      { label: "Default Wallpaper", value: "cloud-valley.webp" },
+      { label: "Dock", value: "Capsule · Auto-hide & Stage Editor" },
+    ],
+  },
+  {
+    id: "subshells",
+    shortLabel: "Store",
+    title: "Tsukuyomi Store — Subshells & Add-ons",
+    windowTitle: "Tsukuyomi Store · Subshells · Compat Add-ons",
+    src: "/images/shot-store-subshells.jpg",
+    alt: "Tsukuyomi Store displaying Subshells catalog including Caelestia, Gokko, Imi, Python, and Tansu with Compat Add-ons in the sidebar",
+    caption:
+      "One unified Store for Subshells, Themes, Lockscreens, Flatpak/Flathub Apps, Bundles, and Windows/Android Compat Add-ons.",
+    specs: [
+      { label: "Subshells", value: "Caelestia, Gokko, Imi, Python, Tansu" },
+      { label: "Compat Add-ons", value: "winboat, faugus-launcher, proton-cachyos" },
+      { label: "App Scope", value: "Flatpak + Flathub pre-registered" },
+      { label: "Keyboard Nav", value: "Arrows Browse · Enter Open · Esc Back" },
+    ],
+  },
+  {
+    id: "bars",
+    shortLabel: "Bar Styles",
+    title: "19 Curated Bar Compositions",
+    windowTitle: "Tsukuyomi Store · Bar Styles (19 results)",
+    src: "/images/shot-store-bars.jpg",
+    alt: "Tsukuyomi Store Bar Styles view showing 19 bar compositions including Dynamic Island, Chroma, Kairos, Karuma, Nacre, Orbit, Orpheus, and QS Bar",
+    caption:
+      "Switch bar styles live between QS Bar, Dynamic Island, Kairos, Orpheus, Orbit, Nacre, and more while keeping shared shell tokens intact.",
+    specs: [
+      { label: "Catalog Size", value: "19 bar compositions" },
+      { label: "Active Default", value: "QS Bar Islands" },
+      { label: "Live Switch", value: "Zero relogin required" },
+      { label: "Config Source", value: "~/.config/ryoku/shell.json" },
+    ],
+  },
+  {
+    id: "wallpapers",
+    shortLabel: "Wallpapers",
+    title: "Tsukuyomi Wallpapers (ryogami)",
+    windowTitle: "ryogami · Super+W · 26 Bundled Wallpapers",
+    src: "/images/shot-wallpapers.jpg",
+    alt: "Tsukuyomi Wallpapers ryogami carousel over Cloud Valley with slanted cards, colour filter bar, and 26 bundled wallpapers",
+    caption:
+      "Press Super+W to browse 26 bundled wallpapers by colour, preview live transitions with Space, and apply instantly with Enter.",
+    specs: [
+      { label: "Shortcut", value: "Super + W" },
+      { label: "Bundled Collection", value: "26 wallpapers offline" },
+      { label: "Filter Bar", value: "Stills · Video · Scenes · By colour" },
+      { label: "VM Safe Mode", value: "Crossfade fallback on llvmpipe" },
+    ],
+  },
+  {
+    id: "terminal",
+    shortLabel: "Terminal",
+    title: "Kitty + Fish + tsukuyomi-fetch",
+    windowTitle: "kitty 0.51.1 · fish 4.9.3 · tsukuyomi-fetch",
+    src: "/images/shot-fastfetch.jpg",
+    alt: "Kitty terminal running tsukuyomi-fetch showing the red moon torii emblem, Linux 7.3.5-2-cachyos kernel, Hyprland 0.57.2, fish 4.9.3, and Btrfs disk usage",
+    caption:
+      "Kitty renders the high-resolution vector moon emblem natively via the Kitty graphics protocol alongside Fish, Starship, and Btrfs telemetry.",
+    specs: [
+      { label: "Kernel", value: "Linux 7.3.5-2-cachyos" },
+      { label: "Compositor", value: "Hyprland 0.57.2 (Wayland)" },
+      { label: "Shell & Term", value: "fish 4.9.3 · kitty 0.51.1" },
+      { label: "Filesystem", value: "Btrfs (@, @home, @swap) + Snapper" },
+    ],
+  },
+];
 
 export interface RequirementRow {
   component: string;
@@ -76,47 +174,6 @@ export const SYSTEM_REQUIREMENTS: RequirementRow[] = [
     minimum: "Not required (Offline ISO)",
     recommended: "Ethernet or Wi-Fi post-install",
     notes: "All 150 hardware, browser, and Flatpak combinations install offline. Internet is only needed for updates and Flathub.",
-  },
-];
-
-export interface WallpaperOption {
-  id: string;
-  label: string;
-  src: string;
-  alt: string;
-  caption: string;
-  isScreenshot?: boolean;
-}
-
-export const WALLPAPERS: WallpaperOption[] = [
-  {
-    id: "cloud-valley",
-    label: "Valley",
-    src: "/images/cloud-valley.webp",
-    alt: "Cloud Valley, the default bundled Tsukuyomi OS wallpaper",
-    caption: "Default ISO Wallpaper · ryogami",
-  },
-  {
-    id: "crimson",
-    label: "Crimson",
-    src: "/images/crimson-headphones.webp",
-    alt: "Crimson Headphones dark atmospheric wallpaper bundled in Tsukuyomi OS",
-    caption: "Bundled Collection · 23 Wallpapers",
-  },
-  {
-    id: "lain",
-    label: "Lain",
-    src: "/images/lain-walk.webp",
-    alt: "Lain Walk dark atmospheric wallpaper bundled in Tsukuyomi OS",
-    caption: "Bundled Collection · ryogami",
-  },
-  {
-    id: "demo",
-    label: "Demo",
-    src: "/images/desktop-preview.jpg",
-    alt: "Real Tsukuyomi OS Hyprland desktop capture with translucent widgets and floating dock",
-    caption: "Unedited Hyprland + Ryoku Capture",
-    isScreenshot: true,
   },
 ];
 
