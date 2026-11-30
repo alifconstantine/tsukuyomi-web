@@ -67,31 +67,9 @@ export function DesktopHero() {
           </div>
         </div>
 
-        {/* Single Iconic Elevated Light Window Mockup (Image 2 — 2K Upscaled) */}
-        <div className="os-mockup-frame mx-auto mt-12 max-w-[1080px] overflow-hidden rounded-[22px]">
-          <div className="flex items-center justify-between gap-4 border-b border-[#E8EBF2] bg-[#FAFBFD] px-4 py-3 sm:px-5">
-            <div className="flex items-center gap-2" aria-hidden="true">
-              <span className="h-3 w-3 rounded-full bg-[#FF5F56]" />
-              <span className="h-3 w-3 rounded-full bg-[#FFBD2E]" />
-              <span className="h-3 w-3 rounded-full bg-[#27C93F]" />
-            </div>
-
-            <div
-              translate="no"
-              className="truncate font-mono text-xs text-[#505662]"
-            >
-              {HERO_PREVIEW.windowTitle}
-            </div>
-
-            <span
-              translate="no"
-              className="font-mono text-[11px] text-[#616978] tabular-nums"
-            >
-              {RELEASE.version}
-            </span>
-          </div>
-
-          <div className="relative aspect-video w-full bg-[#0E1014]">
+        {/* Single Iconic Elevated Desktop Frame (Image 2 — 2K Upscaled, frameless flush) */}
+        <div className="os-mockup-frame mx-auto mt-12 max-w-[1080px] overflow-hidden rounded-[22px] bg-[#0E1014]">
+          <div className="relative aspect-video w-full">
             <Image
               src={HERO_PREVIEW.src}
               alt={HERO_PREVIEW.alt}
@@ -99,7 +77,7 @@ export function DesktopHero() {
               height={1152}
               priority
               unoptimized
-              className="h-full w-full object-cover"
+              className="block h-full w-full object-cover"
             />
           </div>
         </div>
