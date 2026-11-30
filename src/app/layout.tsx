@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "Tsukuyomi OS v1.0.0",
     description:
       "CachyOS + Hyprland desktop with Limine UKI, 13-tab Dynamic Notch, Tsukuyomi Store, and offline Windows (.exe/.msi) and Android (.apk) compatibility.",
-    images: ["/images/shot-desktop-notch.jpg"],
+    images: ["/images/desktop-preview-2k.webp"],
     type: "website",
   },
 };
